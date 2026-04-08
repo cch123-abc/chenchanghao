@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈昶昊 - 个人主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* 主色调定义 */
+        :root {
+            --deep-blue: #0F2545;
+            --light-gold: #E5C175;
+            --white: #ffffff;
+            --gray: #f0f2f5;
+            --dark-gray: #333;
+        }
+
+        body {
+            background-color: #fafafa;
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--deep-blue);
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+        }
+
+        .logo img {
+            height: 40px;
+            display: block;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--light-gold);
+        }
+
+        /* 移动端菜单按钮 */
+        .menu-btn {
+            display: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        @media (max-width:768px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                width: 100%;
+                background: var(--deep-blue);
+                padding: 20px;
+                gap: 15px;
+            }
+            .nav-menu.active {
+                display: flex;
+            }
+            .menu-btn {
+                display: block;
+            }
+        }
+
+        /* 首屏 Banner */
+        .banner {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--deep-blue), #1a3a6d);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .banner h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            color: var(--light-gold);
+        }
+
+        .banner .title {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .banner .slogan {
+            font-size: 16px;
+            max-width: 600px;
+            opacity: 0.9;
+        }
+
+        @media (max-width:768px) {
+            .banner h1 {
+                font-size: 32px;
+            }
+        }
+
+        /* 通用板块样式 */
+        .section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section h2 {
+            font-size: 28px;
+            color: var(--deep-blue);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section h2::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--light-gold);
+        }
+
+        /* 卡片布局 */
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 关于我 */
+        .about-info p {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .about-info strong {
+            color: var(--deep-blue);
+        }
+
+        /* 作品集 */
+        .work-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .work-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        /* 联系方式 */
+        .contact-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contact-item {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .contact-item a {
+            color: var(--deep-blue);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: var(--light-gold);
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--deep-blue);
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 顶部导航栏 -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.png" alt="Logo">
+            </div>
+            <div class="menu-btn" onclick="toggleMenu()">☰</div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#works">作品集</a></li>
+                <li><a href="#contact">联系方式</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 首屏 Banner -->
+    <section class="banner" id="home">
+        <h1>陈昶昊</h1>
+        <div class="title">2025级在校大学生</div>
+        <div class="slogan">保持热爱，奔赴山海；专注技术，持续成长</div>
+    </section>
+
+    <!-- 关于我 -->
+    <section class="section" id="about">
+        <h2>关于我</h2>
+        <div class="card about-info">
+            <p><strong>姓名：</strong>陈昶昊</p>
+            <p><strong>学号：</strong>202515009721</p>
+            <p><strong>年级：</strong>2025级本科生</p>
+            <p><strong>兴趣爱好：</strong>前端开发、UI设计、网页制作、科技产品体验、阅读与写作</p>
+            <p><strong>个人简介：</strong>热爱计算机与互联网技术，注重逻辑与美感结合，擅长搭建简约现代的网页界面，追求高效、清晰、舒适的用户体验。</p>
+        </div>
+    </section>
+
+    <!-- 作品集 -->
+    <section class="section" id="works">
+        <h2>学业成果 & 作品集</h2>
+        <div class="work-list">
+            <div class="card work-item">
+                <img src="work1.png" alt="项目截图">
+                <h3>个人主页设计</h3>
+                <p>简约现代响应式网页，深蓝色科技风格</p>
+            </div>
+            <div class="card work-item">
+                <img src="work2.png" alt="项目截图">
+                <h3>课程作业项目</h3>
+                <p>基础前端开发实践作品</p>
+            </div>
+            <div class="card work-item">
+                <img src="work3.png" alt="项目截图">
+                <h3>学习笔记整理</h3>
+                <p>学科知识归纳与总结文档</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section class="section" id="contact">
+        <h2>联系方式</h2>
+        <div class="card contact-box">
+            <div class="contact-item">
+                <p><strong>邮箱：</strong></p>
+                <p><a href="mailto:your@email.com">your@email.com</a></p>
+            </div>
+            <div class="contact-item">
+                <p><strong>GitHub：</strong></p>
+                <p><a href="https://github.com/" target="_blank">github.com/yourname</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 陈昶昊 个人主页 版权所有</p>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+
+        // 滚动后自动关闭菜单
+        window.addEventListener('scroll', () => {
+            const menu = document.getElementById('navMenu');
+            menu.classList.remove('active');
+        });
+    </script>
+
+</body>
+</html>
